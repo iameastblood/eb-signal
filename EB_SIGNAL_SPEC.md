@@ -1,4 +1,4 @@
-# EB SIGNAL · Spec v1.4 (VERSION 1.4.1)
+# EB SIGNAL · Spec v1.5 (VERSION 1.5.0)
 @eastblood_tr ortak görsel standardı. X Marabası, Manus, Orva görsel üretmeden önce bunu okur.
 Referans kod: `ebstyle.py` + `render.py`. Ölçüler mantıksal piksel (render 2x yapılıp küçültülür).
 
@@ -36,6 +36,7 @@ Okunacak hiçbir metin 22px altında olmaz.
 | T4 Sızıntı | X'ten sızıntı, iddia, ekran görüntüsü | Sol 600px: durum rozeti (DOĞRULANMADI/DOĞRULANDI), başlık 60px max 4 satır, max 3 madde; sağ: pencere çerçevesi x720-1528, ekran görüntüsü sığdırılır, `highlight_box` ember çerçeve | title, screenshot, handle, status, source, date (+points, highlight_box) |
 | T5 Büyük rakam | Tek rakam haberi taşıyor | Logo 88 @(72,140); rakam 250px ember (taşarsa küçülür); etiket 48px; bağlam 28px; sağda max 3 karşılaştırma kartı | number, label, logo, company, source, date (+context, compare, bg) |
 | T6 Alıntı | Kişi/kurum sözü | Ember tırnak 260px; alıntı 54px max 6 satır/1250px dikey ortalı; altında logo/avatar + ad + unvan. Kaynak URL post metninin sonunda | quote, name, source, date (+role, logo, highlight, bg) |
+| T7 Haftalık liste | Pazar "Bu Hafta AI'da" haftalık özet (5-6 gelişme) | Üst etiket BU HAFTA AI'DA + sağ üst nötr damga (sayı · aralık); başlık 52px tek satır; max 6 satır-madde (y196, adım 98): sıra no + logo karosu 60 (wordmark 112 geniş) + tek satır başlık 32px + meta 22px muted + opsiyonel amber status pili; tek `top` madde ember sol çubuk + surface zemin; alt bantta tarih = aralık | title, items[{logo\|name, headline, meta?, status?, top?}], source, date (+issue, range, tag) |
 | T8 Kişi kompoziti | Haber gerçek bir kişiyle ilgili (açıklama, röportaj, duyuru) | Sağda kişi kesiti (~%45 genişlik, ince ve düşük opaklıklı ember kenar ışıması, alt kısım sahneye erir); koyuya çekilmiş konu zemini (`bg`); solda logo karosu 96 (yanında marka adı YOK), başlık 60px max 4 satır/730px, opsiyonel alıntı (ember çubuk, max 4 satır) ve sub (max 3 satır), altta kişi adı + unvan; alt bantta yalnız kaynak satırı + filigran + tarih (fotoğraf kredisi satırı YOK) | person (yol/URL) ya da person_cutout, person_name, headline, source, date (+bg, quote, sub, role, logo, company, person_crop_bottom, person_max_aspect, matting_model) |
 
 **T3 metrik yönü (better):** higher = yüksek iyi (puan, bağlam, hız token/sn, doğruluk) · lower = düşük iyi (fiyat, gecikme, hata oranı, bellek, maliyet) · none = karşılaştırma yok. Etikete otomatik "(düşük iyi)" eklenir.
@@ -47,6 +48,7 @@ Okunacak hiçbir metin 22px altında olmaz.
 4. X sızıntısı, iddia, ekran görüntüsü -> **T4** (doğrulanmadıysa status "Doğrulanmadı")
 5. Kişi/kurum alıntısı -> **T6**; haber gerçek bir kişinin kendisiyle ilgiliyse (kişi fotoğrafı değer katıyorsa) -> **T8**
 6. Diğer şirket/ürün haberi -> **T1**
+6b. Haftalık özet (Pazar "Bu Hafta AI'da", birden çok gelişme) -> **T7**
 7. Şirket yok, rakam yok -> görselsiz metin postu. Görsel şartsa T1 (logo alanında konunun baş harfiyle harf karosu, otomatik).
 Video kapakları da T1 düzeninde.
 

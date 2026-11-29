@@ -8,8 +8,8 @@ git clone https://github.com/iameastblood/eb-signal.git   # her koşuda: git pul
 pip install -r requirements.txt
 python render.py t2 veri.json cikti.png    # cikti.png + cikti.meta.json
 ```
-Şablonlar: `t1` haber · `t2` benchmark · `t3` karşılaştırma · `t4` sızıntı/ekran görüntüsü · `t5` büyük rakam · `t6` alıntı · `t8` gerçek kişi kompoziti.
-JSON örnekleri: `examples/t1.json ... t6.json, t8.json`. Kurallar ve karar ağacı: **EB_SIGNAL_SPEC.md**.
+Şablonlar: `t1` haber · `t2` benchmark · `t3` karşılaştırma · `t4` sızıntı/ekran görüntüsü · `t5` büyük rakam · `t6` alıntı · `t7` haftalık liste (Bu Hafta AI'da) · `t8` gerçek kişi kompoziti.
+JSON örnekleri: `examples/t1.json ... t8.json`. Kurallar ve karar ağacı: **EB_SIGNAL_SPEC.md**.
 
 ## Yeni (v1.1): T8 kişi kompoziti ve logo ekleme
 ```bash

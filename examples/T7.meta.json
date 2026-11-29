@@ -1,0 +1,52 @@
+{
+ "template": "T7",
+ "data": {
+  "tag": "BU HAFTA AI'DA",
+  "issue": "SAYI 02",
+  "range": "22-29 KAS",
+  "title": "Bu haftanın en büyük sinyali *matematikten* geldi",
+  "items": [
+   {
+    "logo": "claude",
+    "headline": "Riemann ispatı Lean'de 17,4 milyon satırdan 76 bine indi",
+    "meta": "Claude ile sıkıştırıldı · makine doğruladı, insan okuması sürüyor · 25 Kas",
+    "top": true
+   },
+   {
+    "logo": "nvidia",
+    "headline": "Jensen Huang 11 gün sonra CEO koltuğuna geri döndü",
+    "meta": "Yönetim kurulu oybirliğiyle geri aldı · 23 Kas"
+   },
+   {
+    "logo": "openai",
+    "headline": "GPT-6 Cyber 948 Linux çekirdek açığını doğruladı",
+    "meta": "Resmi araştırma · yamalar bakımcılarla çekirdeğe gönderildi · 23 Kas"
+   },
+   {
+    "logo": "zai",
+    "headline": "GLM-5.5 ve Kimi K4 2027'ye kayabilir",
+    "meta": "Reuters, isimsiz kaynaklar · damıtma engeli ve ABD çip kuralları · 26 Kas",
+    "status": "Rapor"
+   },
+   {
+    "name": "Embo",
+    "headline": "Embo robot beyni için 110 milyon $ tohum yatırım aldı",
+    "meta": "a16z liderliğinde · Dreamer'ın yaratıcısı Danijar Hafner kurdu · 23 Kas"
+   },
+   {
+    "logo": "openai",
+    "headline": "GPT-6.2 kota hatası düzeltildi, Astra limiti %40 erken doluyor",
+    "meta": "Sol'da %25 · geçmiş için ek ücret yok, tek seferlik sıfırlama · 26 Kas"
+   }
+  ],
+  "source": "şirket duyuruları, Reuters",
+  "date": "22-29 Kas 2026"
+ },
+ "style": "EB SIGNAL",
+ "version": "1.5.0",
+ "size": [
+  1600,
+  900
+ ],
+ "file": "T7.png"
+}

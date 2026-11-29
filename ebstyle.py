@@ -500,4 +500,46 @@ def t8(d, out):
     bottom(cv, d["source"], d["date"], maxw=560)
     return cv.save(out, dict(template="T8", cutout=method, data=d))
 
-TEMPLATES = dict(t1=t1, t2=t2, t3=t3, t4=t4, t5=t5, t6=t6, t8=t8)
+# ---------- T7 WEEKLY LIST ("Bu Hafta AI'da") ----------
+def t7(d, out):
+    """Weekly digest. items: [{logo|name, headline, meta, status?, top?}] max 6; exactly one item may be top (single ember accent).
+    `date` = date range (bottom right), `range`/`issue` optional for the top-right stamp."""
+    items = d["items"][:6]
+    if len(d["items"]) > 6: raise SystemExit("T7 en fazla 6 madde")
+    if sum(1 for it in items if it.get("top")) > 1: raise SystemExit("T7: tek ember vurgu (yalnız bir madde top)")
+    cv = Canvas()
+    stamp = stamp_of(d) or " · ".join(x for x in (d.get("issue"), d.get("range")) if x) or None
+    top(cv, d.get("tag", "BU HAFTA AI'DA"), stamp, None if stamp_of(d) else C['muted'])
+    cv.rich(M, 108, d["title"], d.get("highlight"), font('head', 52, 700), 1456, 62, 1)
+    n = len(items); y0 = 196; step = 98 if n == 6 else min(118, 588//max(n, 1)); rh = step-12
+    hf, mf, nf = font('head', 32, 700), font('body', 22, 500), font('mono', 22, 700)
+    for i, it in enumerate(items):
+        y = y0+i*step; hot = bool(it.get("top"))
+        cv.rrect((M, y, W-M, y+rh), 18, fill=hx(C['surface'] if hot else C['bg']), outline=hx(C['line']) if hot else None, width=2)
+        if hot: cv.rrect((M, y, M+6, y+rh), 3, fill=hx(C['ember']))
+        elif i < n-1 and not items[i+1].get("top"): cv.line((M+20, y+rh+6, W-M-20, y+rh+6), hx(C['line']), 1)
+        cv.text((M+30, y+rh/2), f"{i+1:02d}", nf, hx(C['ember'] if hot else C['dim']), "lm")
+        ts, col_w = 60, 112      # logo column: square tile centred; wordmark logos (aspect > 1.6) get a wide tile so they stay legible
+        wm = has_logo(it.get("logo")) and logo(it["logo"]).width/logo(it["logo"]).height > 1.6
+        tw_ = col_w if wm else ts; tx0 = M+84+(col_w-tw_)/2
+        if wm:
+            cv.rrect((tx0, y+(rh-ts)/2, tx0+tw_, y+(rh+ts)/2), 14, fill=hx("#F5F6F8"))
+            lg = logo(it["logo"]).copy(); lg.thumbnail((cv.px(tw_-16), cv.px(ts-18)), Image.LANCZOS)
+            cv.im.alpha_composite(lg, (cv.px(tx0)+(cv.px(tw_)-lg.width)//2, cv.px(y+(rh-ts)/2)+(cv.px(ts)-lg.height)//2))
+        else: any_tile(cv, (tx0, y+(rh-ts)/2), ts, it.get("logo"), it.get("name", ""), pad=0.17, radius=14, wide=False)
+        tx = M+84+col_w+24; maxw = W-M-24-tx
+        st = it.get("status")
+        if st:
+            sf = font('mono', 18, 700); sw = cv.tw(st.upper(), sf)+28
+            cv.rrect((W-M-24-sw, y+rh/2-17, W-M-24, y+rh/2+17), 17, fill=hx("#2A2312"), outline=hx(C['amber']), width=2)
+            cv.text((W-M-24-sw/2, y+rh/2), st.upper(), sf, hx(C['amber']), "mm"); maxw -= sw+20
+        ht = it["headline"]
+        if len(cv.layout(ht, None, hf, maxw)) > 1: raise SystemExit(f"T7 madde başlığı tek satır olmalı: {plain(ht)[:50]}")
+        cv.rich(tx, y+rh/2-(40 if it.get("meta") else 21), ht, None, hf, maxw, 40, 1, col=hx(C['text']))
+        if it.get("meta"):
+            m_ = it["meta"]
+            while cv.tw(m_, mf) > maxw: m_ = m_[:-2].rstrip()+"…"
+            cv.text((tx, y+rh/2+22), m_, mf, hx(C['muted']), "lm")
+    bottom(cv, d["source"], d["date"]); return cv.save(out, dict(template="T7", data=d))
+
+TEMPLATES = dict(t1=t1, t2=t2, t3=t3, t4=t4, t5=t5, t6=t6, t7=t7, t8=t8)

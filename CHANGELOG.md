@@ -9,6 +9,11 @@
 Kural: her değişiklik VERSION'ı artırır. MAJOR = şablon yapısı/palet değişimi, MINOR = yeni şablon veya yeni alan, PATCH = ölçü/renk ince ayarı, logo ekleme.
 Haftada en fazla 1-2 değişiklik, Doğukan onayından sonra. Her satır: tarih, sürüm, ne değişti, neden (hangi veri).
 
+## 1.5.0 · 2026-11-29
+- MINOR: yeni şablon **T7 Haftalık liste** ("Bu Hafta AI'da", her Pazar haftalık imza serisi). 1600x900; üst etiket `BU HAFTA AI'DA` + sağ üstte nötr damga (`issue` · `range`, ör. "SAYI 02 · 22-29 KAS"); başlık 52px tek satır bulgu cümlesi (`*vurgu*` destekli); en fazla 6 madde, her madde: sıra no (mono) + logos.csv logo karosu 60px (wordmark logolar için 112px geniş karo, logo yoksa harf karosu) + tek satır Türkçe başlık (Space Grotesk 32) + opsiyonel muted meta satırı (Inter 22, taşarsa …) + opsiyonel amber `status` pili (ör. "Rapor", "İddia", sızıntı/teyitsiz için). **Tek ember vurgu:** `top: true` olan tek madde (surface zemin + ember sol çubuk + ember sıra no); ikinci `top` hata verir. Alt bant: kaynak · @eastblood_tr · `date` = tarih aralığı.
+- `render.py` `t7` kabul eder; spec bölüm 5 tablosuna ve karar ağacına T7 eklendi; örnek `examples/t7.json` (29 Kas 2026 gerçek sayısı) + `examples/T7.png`.
+- Neden: X Marabası haftalık imza rutini (Pazar "Bu Hafta AI'da") repoda haftalık şablon arıyordu, yoktu; rutin metni T7'nin bu yapıda eklenmesini istiyor. Diğer şablonların çıktısı değişmedi.
+
 ## 1.4.1 · 2026-11-27
 - PATCH: duraklama standardı Manus ritmine eşitlendi (Doğukan t200u): virgül `<break 220ms>`, nokta `<break 750ms>`, speed 0.94. Spec 13, README ve örnek job'lar (dot_v2, gamma_slides) güncellendi; araç varsayılanları zaten 220/750/0.94.
 - Gamma slayt yedeği yalnız Orva (ve X Marabası); Manus kullanmaz. Haftada en fazla 1-2 slayt videosu, yalnız gerçek video yoksa.
