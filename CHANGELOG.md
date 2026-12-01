@@ -1,6 +1,3 @@
-## 1.5.1 · 2026-12-01
-- PATCH: logo eklendi: `neutree` (Neutree, resmi repo github.com/neutree-ai/neutree assets/logo.png). Koyu lacivert ikon; açık karo için lacivert, koyu zemin için `-white` beyaz silüet (kaynak 160 px, 512 px'e ölçeklendi). Güncelleme Protokolü "Logo eksik: Neutree" satırı.
-
 ## tools/video · 2026-11-27 (video hattı 1.3.0)
 - Kısaltma okunuşu kuralı: hedef dilin harf adı yazılır (GPT -> Ci Pi Ti). "Ge Pe Te" gibi Türkçe harf adı `preflight` tarafından reddedilir; büyük harfli kısaltma kalırsa uyarı verilir.
 - Duraklama ritmi: varsayılan `comma_ms` 220, `period_ms` 750, `speed` 0.94. Ölçülen: nokta sonu ~1,0 sn, virgül arası ~0,35 sn.
@@ -11,6 +8,9 @@
 
 Kural: her değişiklik VERSION'ı artırır. MAJOR = şablon yapısı/palet değişimi, MINOR = yeni şablon veya yeni alan, PATCH = ölçü/renk ince ayarı, logo ekleme.
 Haftada en fazla 1-2 değişiklik, Doğukan onayından sonra. Her satır: tarih, sürüm, ne değişti, neden (hangi veri).
+
+## 1.5.1 · 2026-12-01
+- PATCH: logo eklendi: `neutree` (Neutree, resmi repo github.com/neutree-ai/neutree assets/logo.png). Koyu lacivert ikon; açık karo için lacivert, koyu zemin için `-white` beyaz silüet (kaynak 160 px, 512 px'e ölçeklendi). Güncelleme Protokolü "Logo eksik: Neutree" satırı.
 
 ## 1.5.0 · 2026-11-29
 - MINOR: yeni şablon **T7 Haftalık liste** ("Bu Hafta AI'da", her Pazar haftalık imza serisi). 1600x900; üst etiket `BU HAFTA AI'DA` + sağ üstte nötr damga (`issue` · `range`, ör. "SAYI 02 · 22-29 KAS"); başlık 52px tek satır bulgu cümlesi (`*vurgu*` destekli); en fazla 6 madde, her madde: sıra no (mono) + logos.csv logo karosu 60px (wordmark logolar için 112px geniş karo, logo yoksa harf karosu) + tek satır Türkçe başlık (Space Grotesk 32) + opsiyonel muted meta satırı (Inter 22, taşarsa …) + opsiyonel amber `status` pili (ör. "Rapor", "İddia", sızıntı/teyitsiz için). **Tek ember vurgu:** `top: true` olan tek madde (surface zemin + ember sol çubuk + ember sıra no); ikinci `top` hata verir. Alt bant: kaynak · @eastblood_tr · `date` = tarih aralığı.
