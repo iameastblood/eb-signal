@@ -1,6 +1,6 @@
 """EB SIGNAL - @eastblood_tr house style (PIL). All templates 1600x900 (16:9).
 Do not edit layout constants without bumping VERSION + CHANGELOG.md."""
-import os, json, re
+import os, sys, json, re
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np
 
@@ -34,7 +34,9 @@ def font(kind, size, wght=700):
 def logo(slug_or_path):
     p = slug_or_path
     if not os.path.exists(p): p = os.path.join(ROOT, "logos", f"{slug_or_path}.png")
-    if not os.path.exists(p): raise SystemExit(f"logo yok: {slug_or_path} (logos.csv'ye bak, AI ile logo ÇİZME)")
+    if not os.path.exists(p):
+        sys.stderr.write(f"MISSING_LOGO: '{slug_or_path}' kutuphanede yok. Once add_logo.py ile resmi seffaf PNG olarak x-medya-arsivi'ne ekle (harf kutusu/logosuz gorsel yasak).\n")
+        raise SystemExit(2)
     return Image.open(p).convert("RGBA")
 
 
@@ -139,14 +141,11 @@ def logo_tile(cv, xy, size, slug, pad=0.2, radius=None, wide=True):
     cv.im.alpha_composite(lg, (cv.px(x)+(cv.px(tw)-lg.width)//2, cv.px(y)+(cv.px(size)-lg.height)//2))
     return tw
 
-def letter_tile(cv, xy, size, name):
-    x, y = xy
-    cv.rrect((x, y, x+size, y+size), size*0.24, fill=hx(C['surface2']), outline=hx(C['line']), width=2)
-    cv.text((x+size/2, y+size/2), name[:1].upper(), font('head', size*0.5, 700), hx(C['muted']), "mm")
-    return size
-
 def any_tile(cv, xy, size, slug, name="", **k):
-    return logo_tile(cv, xy, size, slug, **k) if slug else letter_tile(cv, xy, size, name or "?")
+    if not slug:
+        sys.stderr.write(f"MISSING_LOGO: '{name or '?'}' icin logo slug zorunlu. Harf kutusu/logosuz gorsel yasak; once add_logo.py ile resmi seffaf PNG ekle.\n")
+        raise SystemExit(2)
+    return logo_tile(cv, xy, size, slug, **k)
 
 def bg_image(cv, path, fade_to=1180, floor=0.2):
     p = path if os.path.exists(path) else os.path.join(ROOT, "bg", path)

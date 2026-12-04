@@ -21,7 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-RAW = "https://raw.githubusercontent.com/iameastblood/eb-signal/main/logos"
+RAW = "https://raw.githubusercontent.com/iameastblood/x-medya-arsivi/main/logos"
 COLS = ["slug", "name", "kind", "svg_url", "png_url", "source_page", "license", "brand", "white_png_url", "tags"]
 DEFAULT_LICENSE = "Resmi kaynaktan; marka hakkı sahibinde; sadece haber/yorum bağlamı, onay/ortaklık ima etme"
 TAGS = {"ai-lab", "coding", "agent", "tool", "chip", "cloud", "model", "app", "framework", "other"}
